@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#14161c">
+  <title>Hand glass</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="stage">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="view" hidden></canvas>
+    <div id="hint">Tap a word</div>
+    <div id="status" hidden></div>
+    <div id="start" hidden>
+      <p>Camera not available.</p>
+      <button id="start-btn" class="pill">Start camera</button>
+    </div>
+  </main>
+
+  <nav id="bar">
+    <button id="btn-history" class="icon" aria-label="History">
+      <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 2.5-6M3 3v4h4"/></svg>
+    </button>
+    <button id="btn-review" class="icon" aria-label="Review">
+      <svg viewBox="0 0 24 24"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/></svg>
+    </button>
+    <span class="spacer"></span>
+    <button id="btn-live" class="icon" aria-label="Back to camera" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </button>
+    <label id="btn-photo" class="icon" aria-label="Use a photo">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>
+      <input id="photo-input" type="file" accept="image/*" hidden>
+    </label>
+    <button id="btn-torch" class="icon" aria-label="Flashlight" hidden>
+      <svg viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/><path d="M12 13v2"/></svg>
+    </button>
+    <button id="btn-settings" class="icon" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+  </nav>
+
+  <!-- Answer card -->
+  <section id="sheet" class="paper" hidden>
+    <header>
+      <h2 id="sheet-title"></h2>
+      <button id="sheet-close" class="close" aria-label="Close">&times;</button>
+    </header>
+    <div id="sheet-body"></div>
+    <div id="followups">
+      <button class="chip" data-kind="line">Explain the line</button>
+      <button class="chip" data-kind="origin">Word origin</button>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="history" class="panel" hidden>
+    <header><h2>History</h2><button class="close" data-close>&times;</button></header>
+    <ul id="history-list"></ul>
+  </section>
+
+  <!-- Review -->
+  <section id="review" class="panel" hidden>
+    <header><h2>Review</h2><button class="close" data-close>&times;</button></header>
+    <div id="review-body"></div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="panel" hidden>
+    <header><h2>Settings</h2><button class="close" data-close>&times;</button></header>
+    <div class="form">
+      <p id="key-note" class="note" hidden>Add your Anthropic API key to start looking up words.</p>
+      <label class="field">
+        <span>Anthropic API key</span>
+        <input id="set-key" type="password" autocomplete="off" placeholder="sk-ant-...">
+        <small>Stored only on this phone. Create one at platform.claude.com.</small>
+      </label>
+      <div class="field">
+        <span>Answer length</span>
+        <div class="seg" data-setting="length">
+          <button data-value="short">Short</button>
+          <button data-value="medium">Medium</button>
+          <button data-value="detailed">Detailed</button>
+        </div>
+      </div>
+      <div class="field">
+        <span>Tone</span>
+        <div class="seg" data-setting="tone">
+          <button data-value="plain">Plain</button>
+          <button data-value="literary">Literary</button>
+        </div>
+      </div>
+      <div class="field">
+        <span>Example sentence</span>
+        <div class="seg" data-setting="example">
+          <button data-value="true">On</button>
+          <button data-value="false">Off</button>
+        </div>
+      </div>
+      <button id="clear-history" class="danger">Clear history</button>
+    </div>
+  </section>
+</body>
+</html>
