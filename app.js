@@ -664,7 +664,12 @@ $("#photo-input").addEventListener("change", async (e) => {
   $("#hint").textContent = "Tap a word";
 });
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator) {
+  // When an updated version takes over, reload once so it's used right away.
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) location.reload(); });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+}
 
 startCamera();
 getWorker(); // load text recognition in the background

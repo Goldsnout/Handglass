@@ -36,7 +36,7 @@ Nothing private goes in the repository: the API key is only ever typed into the 
 The first lookup downloads the text-recognition data (a few MB); after that it's cached.
 
 ## Updating
-Upload the changed files to the repository again. The app picks up the new version the next time it's opened with a connection.
+Upload the changed files to the repository again. GitHub takes a minute or two to publish them (the repository's **Actions** tab shows a green tick when it's done). The app then picks up the new version the next time it's opened with a connection, and reloads itself once if it was already open.
 
 ## Files
 - `index.html`, `style.css`: layout and look
